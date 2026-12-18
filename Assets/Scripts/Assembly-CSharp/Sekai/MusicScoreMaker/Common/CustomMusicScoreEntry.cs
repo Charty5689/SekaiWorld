@@ -3,11 +3,8 @@ using System.IO;
 using System.Threading;
 using CP;
 using Cysharp.Threading.Tasks;
-using Newtonsoft.Json;
-using Sekai.Live;
 using Sekai.MusicScoreMaker.Ingame.Models;
 using Sekai.MusicScoreMaker.Ingame.Utilities;
-using Sekai.SUS;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -61,42 +58,22 @@ namespace Sekai.MusicScoreMaker.Common
 			}
 		}
 
-		public MusicScore LoadScore()
+		public MusicScoreMakerData LoadScore()
 		{
 			if (!File.Exists(ScorePath))
 			{
 				return null;
 			}
 
-			LiveBundleBuildData liveBundleBuildData = Resources.Load<LiveBundleBuildData>(LiveConfig.ConfigBundleNamePath);
-			LiveSettingData liveSettingData = LiveSettingData.LoadFromStorage();
-
-			string text = File.ReadAllText(ScorePath);
-			MusicScoreMakerData data;
-
-			try
+			MusicScoreMakerData data = DeepCopyHelper.FromJson<MusicScoreMakerData>(File.ReadAllText(ScorePath));
+			if (data == null)
 			{
-				data = DeepCopyHelper.FromJson<MusicScoreMakerData>(text);
+				return null;
 			}
-			catch (JsonReaderException)
-			{
-				data = null;
-			}
-
-			MusicScore score = data?.ToMusicScore(liveBundleBuildData, null, liveSettingData.IsMirror);
-
-			if (score == null)
-			{
-				Converter converter = new Converter();
-				score = converter.Convert(text, false);
-
-				if (score == null)
-				{
-					return null;
-				}
-			}
-
-			return score;
+			data.MigrateToCurrentVersion();
+			data.InitializeIdCount();
+			data.MusicId = MusicId;
+			return data;
 		}
 
 		public void SaveScore(MusicScoreMakerData data)

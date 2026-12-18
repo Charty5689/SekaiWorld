@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
 using Cysharp.Threading.Tasks;
 using Sekai.Live;
 using Sekai.MusicScoreMaker.Common;
@@ -658,7 +657,7 @@ namespace Sekai.CustomMusicScoreManager
 				difficulty = entry.Manifest.musicDifficultyType,
 				vocalId = 0,
 				baseMusicDifficultyId = -1,
-				MusicScoreMakerData = new MusicScoreMakerData(entry.LoadScore()),
+				MusicScoreMakerData = entry.LoadScore(),
 				LastSavedDataHash = null,
 				CurrentMusicScoreScale = 1f,
 				FromScreenType = MenuScreenType.MusicScoreMakerTop,
@@ -710,13 +709,13 @@ namespace Sekai.CustomMusicScoreManager
 				return;
 			}
 
-			MusicScore score = entry.LoadScore();
-			if (score == null)
+			MusicScoreMakerData scoreData = entry.LoadScore();
+			if (scoreData == null)
 			{
 				SetStatus("譜面ファイルを読み込めません。");
 				return;
 			}
-			if (!HasPlayableNotes(score))
+			if (!HasPlayableNotes(scoreData))
 			{
 				SetStatus("再生できる音符がありません。");
 				return;
@@ -730,7 +729,11 @@ namespace Sekai.CustomMusicScoreManager
 				return;
 			}
 
+<<<<<<< HEAD
 			FreeLiveBootData bootData = CreateDirectPlayBootData(entry, score, isAuto, isAPAuto);
+=======
+			FreeLiveBootData bootData = CreateDirectPlayBootData(entry, scoreData, isAuto);
+>>>>>>> parent of 4147845 (allow storing music scores as SUS alongside JSON)
 			if (bootData == null)
 			{
 				SetStatus("ゲームの起動データを作成できませんでした。");
@@ -744,21 +747,27 @@ namespace Sekai.CustomMusicScoreManager
 			SetStatus(isAuto ? "自動プレイを開始しています..." : "ゲームを開始しています...");
 		}
 
-		private static bool HasPlayableNotes(MusicScore score)
+		private static bool HasPlayableNotes(MusicScoreMakerData data)
 		{
-			return score?.NoteArray != null && score.NoteArray.ToList().Exists(note => note != null);
+			return data?.NoteList != null && data.NoteList.Exists(note => note != null);
 		}
 
+<<<<<<< HEAD
 		private FreeLiveBootData CreateDirectPlayBootData(CustomMusicScoreEntry entry, MusicScore score, bool isAuto, bool isAPAuto)
+=======
+		private FreeLiveBootData CreateDirectPlayBootData(CustomMusicScoreEntry entry, MusicScoreMakerData scoreData, bool isAuto)
+>>>>>>> parent of 4147845 (allow storing music scores as SUS alongside JSON)
 		{
-			if (entry == null || score == null)
+			if (entry == null || scoreData == null)
 			{
 				return null;
 			}
 
 			LiveSettingData liveSettingData = LiveSettingData.LoadFromStorage();
+			LiveBundleBuildData liveBundleBuildData = Resources.Load<LiveBundleBuildData>(LiveConfig.ConfigBundleNamePath);
+			MusicScore musicScore = scoreData.ToMusicScore(liveBundleBuildData, null, liveSettingData.IsMirror);
 			int deckId = UserDataManager.Instance.SelectedDeckId;
-			MasterMusicDifficulty difficulty = CreateDirectPlayDifficulty(entry, score);
+			MasterMusicDifficulty difficulty = CreateDirectPlayDifficulty(entry, musicScore);
 			string difficultyString = difficulty?.musicDifficulty ?? "master";
 			MusicCategory musicCategory = ResolveDirectPlayMusicCategory(liveSettingData);
 
@@ -807,7 +816,7 @@ namespace Sekai.CustomMusicScoreManager
 				bootData.MusicData.IsTestPlay = false;
 				bootData.MusicData.IsUseCustomScore = true;
 				bootData.MusicData.CustomPlayLevel = entry.Manifest.playLevel;
-				bootData.MusicData.MusicScore = score;
+				bootData.MusicData.MusicScore = musicScore;
 				bootData.MusicData.StartMusicTimeMs = 0L;
 				bootData.MusicData.PlayStartEffectEnabled = true;
 			}

@@ -262,7 +262,7 @@ namespace Sekai.CustomMusicScoreManager
 
 			Directory.CreateDirectory(entry.RootDirectory);
 			CustomMusicScoreManifest manifest = CloneManifest(entry.Manifest);
-			string destinationPath = Path.Combine(entry.RootDirectory, "score" + extension);
+			string destinationPath = Path.Combine(entry.RootDirectory, "score.json");
 			string tempCopyPath = null;
 			string readSourcePath = sourcePath;
 			if (IsPathInsideDirectory(entry.RootDirectory, sourcePath))
@@ -275,10 +275,23 @@ namespace Sekai.CustomMusicScoreManager
 			try
 			{
 				DeleteExistingScoreFiles(entry.RootDirectory, manifest.scoreFileName);
-				
-				File.Copy(readSourcePath, destinationPath, true);
+				if (extension.Equals(".json", StringComparison.OrdinalIgnoreCase))
+				{
+					File.Copy(readSourcePath, destinationPath, true);
+				}
+				else
+				{
+					string susText = File.ReadAllText(readSourcePath);
+					Converter converter = new Converter();
+					// Original editor import calls SUS.Converter.Convert with isNeedCombo=false.
+					// LongHoldCombo notes are generated later when MusicScoreMakerData is converted for live play.
+					MusicScoreMakerData data = new MusicScoreMakerData(converter.Convert(susText, false));
+					data.MusicId = entry.MusicId;
+					data.InitializeIdCount();
+					File.WriteAllText(destinationPath, DeepCopyHelper.ToJsonString(data));
+				}
 
-				manifest.scoreFileName = "score" + extension;
+				manifest.scoreFileName = "score.json";
 				manifest.Normalize();
 				WriteManifest(entry.RootDirectory, manifest);
 				return CustomMusicScoreStorage.LoadEntry(entry.RootDirectory);
