@@ -656,15 +656,15 @@ namespace Sekai.MusicScoreMaker.Ingame.Views
 
 		static MusicScoreMinimapView()
 		{
-			ColorNoteNormal = new Color32(89, 214, 255, 255);
-			ColorNoteNormalCritical = new Color32(255, 231, 92, 255);
-			ColorNoteFlick = new Color32(255, 119, 210, 255);
-			ColorNoteFlickCritical = new Color32(255, 231, 92, 255);
-			ColorNoteLong = new Color32(97, 232, 148, 255);
-			ColorNoteLongCritical = new Color32(255, 231, 92, 255);
-			ColorNoteGuide = new Color32(150, 170, 255, 255);
-			ColorNoteGuideCritical = new Color32(255, 231, 92, 255);
-			ColorLongBand = new Color32(72, 184, 128, 180);
+            ColorNoteNormal = new Color32(224, 241, 253, 255);
+            ColorNoteNormalCritical = new Color32(246, 197, 57, 255);
+            ColorNoteFlick = new Color32(247, 153, 193, 255);
+            ColorNoteFlickCritical = new Color32(246, 197, 57, 255);
+            ColorNoteLong = new Color32(94, 223, 155, 255);
+            ColorNoteLongCritical = new Color32(246, 197, 57, 255);
+            ColorNoteGuide = new Color32(38, 91, 86, 255);
+            ColorNoteGuideCritical = new Color32(104, 80, 46, 255);
+            ColorLongBand = new Color32(72, 184, 128, 180);
 			ColorLongBandCritical = new Color32(255, 208, 76, 180);
 			ColorBarLine = new Color32(255, 255, 255, 90);
 			ColorBackground = new Color32(0, 0, 0, 0);
