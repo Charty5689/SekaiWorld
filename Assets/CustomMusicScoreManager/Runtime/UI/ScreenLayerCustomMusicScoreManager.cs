@@ -729,11 +729,7 @@ namespace Sekai.CustomMusicScoreManager
 				return;
 			}
 
-<<<<<<< HEAD
-			FreeLiveBootData bootData = CreateDirectPlayBootData(entry, score, isAuto, isAPAuto);
-=======
-			FreeLiveBootData bootData = CreateDirectPlayBootData(entry, scoreData, isAuto);
->>>>>>> parent of 4147845 (allow storing music scores as SUS alongside JSON)
+			FreeLiveBootData bootData = CreateDirectPlayBootData(entry, scoreData, isAuto, isAPAuto);
 			if (bootData == null)
 			{
 				SetStatus("ゲームの起動データを作成できませんでした。");
@@ -752,17 +748,12 @@ namespace Sekai.CustomMusicScoreManager
 			return data?.NoteList != null && data.NoteList.Exists(note => note != null);
 		}
 
-<<<<<<< HEAD
-		private FreeLiveBootData CreateDirectPlayBootData(CustomMusicScoreEntry entry, MusicScore score, bool isAuto, bool isAPAuto)
-=======
-		private FreeLiveBootData CreateDirectPlayBootData(CustomMusicScoreEntry entry, MusicScoreMakerData scoreData, bool isAuto)
->>>>>>> parent of 4147845 (allow storing music scores as SUS alongside JSON)
-		{
-			if (entry == null || scoreData == null)
-			{
-				return null;
-			}
-
+                private FreeLiveBootData CreateDirectPlayBootData(CustomMusicScoreEntry entry, MusicScoreMakerData scoreData, bool isAuto, bool isAPAuto)
+                {
+                        if (entry == null || scoreData == null)
+                        {
+                                return null;
+                        }
 			LiveSettingData liveSettingData = LiveSettingData.LoadFromStorage();
 			LiveBundleBuildData liveBundleBuildData = Resources.Load<LiveBundleBuildData>(LiveConfig.ConfigBundleNamePath);
 			MusicScore musicScore = scoreData.ToMusicScore(liveBundleBuildData, null, liveSettingData.IsMirror);
