@@ -293,7 +293,7 @@ MSG_CRAFT_TERM_LIMIT_DIALOG_BODY,イベント期間が終了したため、\n製
 MSG_CREATE_CUSTOM_ROOM_TITLE,カスタムルーム作成
 MSG_CREATE_PRIVATE_ROOM,「{0}」\nのプライベートルームを作成します。
 MSG_CREATE_PRIVATE_ROOM_TITLE,プライベートルーム作成
-MSG_CREATOR_NAME,Lyrics: {0}　Music: {1} Arrangement: {2}
+MSG_CREATOR_NAME,Lyrics: {0}　Music: {1}  Arrangement: {2}
 MSG_CRYSTAL_CONSUME,※無償クリスタルから先に消費されます。\n※一部ガチャでは有償クリスタルを優先して消費できる場合があります。
 MSG_CRYSTAL_SHOP_CAN_MAKE_PAYMENTS,購入が行なえませんでした。\n端末の設定を確認してください。
 MSG_CRYSTAL_SHOP_CONNECT_ERROR,通信に失敗しました。
