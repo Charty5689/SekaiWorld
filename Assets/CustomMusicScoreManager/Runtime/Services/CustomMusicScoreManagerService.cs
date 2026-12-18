@@ -71,8 +71,8 @@ namespace Sekai.CustomMusicScoreManager
 			CustomMusicScoreManifest manifest = new CustomMusicScoreManifest
 			{
 				id = CustomMusicScoreStorage.GenerateShortId(),
-				title = "無題",
-				scoreTitle = "無題の譜面",
+				title = "Untitled",
+				scoreTitle = "Untilted Score",
 				userName = Environment.UserName,
 				composer = string.Empty,
 				lyricist = string.Empty,

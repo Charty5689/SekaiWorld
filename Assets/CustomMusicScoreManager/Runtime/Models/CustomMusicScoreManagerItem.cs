@@ -23,21 +23,21 @@ namespace Sekai.CustomMusicScoreManager
 			{
 				if (!HasManifest)
 				{
-					return "設定がありません";
+					return "No settings availiable";
 				}
 				if (!HasScore)
 				{
-					return "譜面がありません";
+					return "Score missing";
 				}
 				if (!HasAudio)
 				{
-					return "音声がありません";
+					return "Audio missing";
 				}
 				if (!HasJacket)
 				{
-					return "ジャケットがありません";
+					return "Jacket missing";
 				}
-				return "準備完了";
+				return "Ready";
 			}
 		}
 

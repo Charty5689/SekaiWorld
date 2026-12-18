@@ -171,7 +171,7 @@ namespace Sekai.CustomMusicScoreManager
 			RectTransform topBar = CreatePanel("TopBar", root, new Color32(31, 37, 45, 255));
 			SetStretchTop(topBar, 0f, 0f, 0f, 108f);
 
-			TextMeshProUGUI title = UI.CreateText("Title", topBar, $"Open Sekai {Application.version}", 40, FontStyles.Bold, TextAlignmentOptions.Left);
+			TextMeshProUGUI title = UI.CreateText("Title", topBar, $"SekaiWorld {Application.version}", 40, FontStyles.Bold, TextAlignmentOptions.Left);
 			UI.SetAnchor(title.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(36f, 0f), new Vector2(560f, 0f));
 
 			RectTransform toolbar = CreateRect("Toolbar", topBar);
@@ -181,10 +181,10 @@ namespace Sekai.CustomMusicScoreManager
 			toolbarLayout.childControlWidth = false;
 			toolbarLayout.childControlHeight = false;
 			toolbarLayout.spacing = 14f;
-			CreateButton("SettingsButton", toolbar, "設定", OpenSettings, 150f, 56f);
-			CreateButton("RefreshButton", toolbar, "刷新", RefreshList, 150f, 56f);
-			CreateButton("NewButton", toolbar, "新規作成", CreateEntry, 132f, 56f);
-			CreateButton("ImportButton", toolbar, "インポート", ImportEntry, 150f, 56f);
+			CreateButton("SettingsButton", toolbar, "Settings", OpenSettings, 150f, 56f);
+			CreateButton("RefreshButton", toolbar, "Refresh", RefreshList, 150f, 56f);
+			CreateButton("NewButton", toolbar, "New", CreateEntry, 132f, 56f);
+			CreateButton("ImportButton", toolbar, "Import", ImportEntry, 150f, 56f);
 
 			RectTransform body = CreateRect("Body", root);
 			SetStretchOffsets(body, 28f, 28f, 28f, 136f);
@@ -194,13 +194,13 @@ namespace Sekai.CustomMusicScoreManager
 
 			RectTransform listHeader = CreateRect("ListHeader", listPanel);
 			SetStretchTop(listHeader, 18f, 20f, 18f, 50f);
-			TextMeshProUGUI listTitle = UI.CreateText("ListTitle", listHeader, "ローカル楽譜", 26, FontStyles.Bold, TextAlignmentOptions.Left);
+			TextMeshProUGUI listTitle = UI.CreateText("ListTitle", listHeader, "Local Scores", 26, FontStyles.Bold, TextAlignmentOptions.Left);
 			Stretch(listTitle.rectTransform);
 
 			ScrollRect scrollRect = CreateScrollRect("ScoreScroll", listPanel, out _listContent);
 			SetStretchOffsets(scrollRect.GetComponent<RectTransform>(), 16f, 16f, 16f, 88f);
 
-			_emptyText = UI.CreateText("EmptyText", listPanel, "現時点では、この曲の楽譜はありません", 24, FontStyles.Normal, TextAlignmentOptions.Center);
+			_emptyText = UI.CreateText("EmptyText", listPanel, "There insn't a score file for this custom score.", 24, FontStyles.Normal, TextAlignmentOptions.Center);
 			SetStretchOffsets(_emptyText.rectTransform, 28f, 100f, 28f, 100f);
 
 			RectTransform detailPanel = CreatePanel("DetailPanel", body, new Color32(28, 34, 42, 255));
@@ -211,7 +211,7 @@ namespace Sekai.CustomMusicScoreManager
 			UI.SetAnchor(_jacketImage.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(28f, -28f), new Vector2(200f, 200f));
 			_jacketImage.preserveAspect = true;
 
-			_detailTitle = UI.CreateText("DetailTitle", detailPanel, "楽譜を選択してください", 38, FontStyles.Bold, TextAlignmentOptions.Left);
+			_detailTitle = UI.CreateText("DetailTitle", detailPanel, "Select a score file.", 38, FontStyles.Bold, TextAlignmentOptions.Left);
 			SetStretchTop(_detailTitle.rectTransform, 252f, 30f, 30f, 54f);
 
 			_detailMeta = UI.CreateText("DetailMeta", detailPanel, string.Empty, 22, FontStyles.Normal, TextAlignmentOptions.Left);
@@ -229,7 +229,7 @@ namespace Sekai.CustomMusicScoreManager
 			bestResultLayout.childControlHeight = true;
 			bestResultLayout.childForceExpandWidth = true;
 			bestResultLayout.childForceExpandHeight = false;
-			TextMeshProUGUI bestResultTitle = UI.CreateText("Title", _bestResultPanel, "最高成績", 22, FontStyles.Bold, TextAlignmentOptions.Left);
+			TextMeshProUGUI bestResultTitle = UI.CreateText("Title", _bestResultPanel, "Best Results", 22, FontStyles.Bold, TextAlignmentOptions.Left);
 			LayoutElement bestResultTitleLayout = bestResultTitle.gameObject.AddComponent<LayoutElement>();
 			bestResultTitleLayout.minHeight = 30f;
 			bestResultTitleLayout.preferredHeight = 30f;
@@ -263,13 +263,13 @@ namespace Sekai.CustomMusicScoreManager
 			_actionButtonsLayout.childControlHeight = true;
 			_actionButtonsLayout.childForceExpandWidth = true;
 			_actionButtonsLayout.childForceExpandHeight = false;
-			_editButton = CreateButton("EditButton", actionButtons, "編集", OpenEditor, ActionButtonWidth, ActionButtonHeight);
-			_playButton = CreateButton("PlayButton", actionButtons, "観光", PlaySelected, ActionButtonWidth, ActionButtonHeight);
-			_autoButton = CreateButton("AutoButton", actionButtons, "自動", AutoPlaySelected, ActionButtonWidth, ActionButtonHeight);
-			_APAutoButton = CreateButton("APAutoButton", actionButtons, "AP自動", APAutoPlaySelected, ActionButtonWidth, ActionButtonHeight);
-			_duplicateButton = CreateButton("DuplicateButton", actionButtons, "コピー", DuplicateSelected, ActionButtonWidth, ActionButtonHeight);
-			_exportButton = CreateButton("ExportButton", actionButtons, "ZIPとしてエクスポート", ExportSelected, ActionButtonWidth, ActionButtonHeight);
-			_deleteButton = CreateButton("DeleteButton", actionButtons, "削除", DeleteSelected, ActionButtonWidth, ActionButtonHeight, new Color32(110, 49, 57, 255));
+			_editButton = CreateButton("EditButton", actionButtons, "Editor", OpenEditor, ActionButtonWidth, ActionButtonHeight);
+			_playButton = CreateButton("PlayButton", actionButtons, "Play", PlaySelected, ActionButtonWidth, ActionButtonHeight);
+			_autoButton = CreateButton("AutoButton", actionButtons, "AUTO", AutoPlaySelected, ActionButtonWidth, ActionButtonHeight);
+			_APAutoButton = CreateButton("APAutoButton", actionButtons, "AP AUTO", APAutoPlaySelected, ActionButtonWidth, ActionButtonHeight);
+			_duplicateButton = CreateButton("DuplicateButton", actionButtons, "Duplicate", DuplicateSelected, ActionButtonWidth, ActionButtonHeight);
+			_exportButton = CreateButton("ExportButton", actionButtons, "Export ZIP", ExportSelected, ActionButtonWidth, ActionButtonHeight);
+			_deleteButton = CreateButton("DeleteButton", actionButtons, "Delete", DeleteSelected, ActionButtonWidth, ActionButtonHeight, new Color32(110, 49, 57, 255));
 
 			ScrollRect formScroll = CreateMaskedScrollRect("ManifestFormScroll", detailPanel, out RectTransform form);
 			_manifestFormScroll = formScroll;
@@ -293,23 +293,23 @@ namespace Sekai.CustomMusicScoreManager
 			ContentSizeFitter fieldFitter = _manifestFieldGrid.gameObject.AddComponent<ContentSizeFitter>();
 			fieldFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-			_titleInput = CreateInputField(_manifestFieldGrid, "曲名", "title");
-			_scoreTitleInput = CreateInputField(_manifestFieldGrid, "楽譜のタイトル", "scoreTitle");
-			_userInput = CreateInputField(_manifestFieldGrid, "著者", "userName");
-			_audioInput = CreateInputField(_manifestFieldGrid, "音声", "audioFileName", ReplaceSelectedAudio, out _audioSelectButton);
-			_jacketInput = CreateInputField(_manifestFieldGrid, "表紙", "jacketFileName", ReplaceSelectedJacket, out _jacketSelectButton);
-			_scoreInput = CreateInputField(_manifestFieldGrid, "譜面", "scoreFileName", ReplaceSelectedScore, out _scoreSelectButton);
+			_titleInput = CreateInputField(_manifestFieldGrid, "Title", "title");
+			_scoreTitleInput = CreateInputField(_manifestFieldGrid, "Custom Score Title", "scoreTitle");
+			_userInput = CreateInputField(_manifestFieldGrid, "Username", "userName");
+			_audioInput = CreateInputField(_manifestFieldGrid, "Audio", "audioFileName", ReplaceSelectedAudio, out _audioSelectButton);
+			_jacketInput = CreateInputField(_manifestFieldGrid, "Jacket", "jacketFileName", ReplaceSelectedJacket, out _jacketSelectButton);
+			_scoreInput = CreateInputField(_manifestFieldGrid, "Score", "scoreFileName", ReplaceSelectedScore, out _scoreSelectButton);
 			_videoInput = CreateInputField(_manifestFieldGrid, "2DMV", "videoFileName", ReplaceSelectedVideo, out _videoSelectButton);
-			_fillerInput = CreateInputField(_manifestFieldGrid, "先頭の空白秒", "fillerSec");
-			_durationInput = CreateInputField(_manifestFieldGrid, "編集時間秒", "secForMusicScoreMaker");
+			_fillerInput = CreateInputField(_manifestFieldGrid, "Delay", "fillerSec");
+			_durationInput = CreateInputField(_manifestFieldGrid, "Editor Duration", "secForMusicScoreMaker");
 			_difficultyButton = CreateDifficultySelector(_manifestFieldGrid);
-			_levelInput = CreateInputField(_manifestFieldGrid, "レベル", "playLevel");
-			_composerInput = CreateInputField(_manifestFieldGrid, "作曲", "composer");
-			_lyricistInput = CreateInputField(_manifestFieldGrid, "作詞", "lyricist");
-			_arrangerInput = CreateInputField(_manifestFieldGrid, "編曲", "arranger");
-			_singerInput = CreateInputField(_manifestFieldGrid, "歌手", "singer");
-			_collaborationLabelInput = CreateInputField(_manifestFieldGrid, "関連タグ", "collaborationLabel");
-			_descriptionInput = CreateInputField(_manifestFieldGrid, "説明", "description");
+			_levelInput = CreateInputField(_manifestFieldGrid, "Level", "playLevel");
+			_composerInput = CreateInputField(_manifestFieldGrid, "Composer", "composer");
+			_lyricistInput = CreateInputField(_manifestFieldGrid, "Lyrics", "lyricist");
+			_arrangerInput = CreateInputField(_manifestFieldGrid, "Arrangement", "arranger");
+			_singerInput = CreateInputField(_manifestFieldGrid, "Vocals", "singer");
+			_collaborationLabelInput = CreateInputField(_manifestFieldGrid, "Collaboraton Label", "collaborationLabel");
+			_descriptionInput = CreateInputField(_manifestFieldGrid, "Description", "description");
 			RectTransform saveRow = CreateRect("SaveManifestRow", detailPanel);
 			SetStretchBottom(saveRow, 28f, 28f, 28f, 64f);
 			HorizontalLayoutGroup saveRowGroup = saveRow.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -318,7 +318,7 @@ namespace Sekai.CustomMusicScoreManager
 			saveRowGroup.childForceExpandWidth = false;
 			saveRowGroup.childForceExpandHeight = false;
 			saveRowGroup.childAlignment = TextAnchor.MiddleLeft;
-			_saveManifestButton = CreateButton("SaveManifestButton", saveRow, "設定を保存", SaveSelectedManifest, 230f, 58f);
+			_saveManifestButton = CreateButton("SaveManifestButton", saveRow, "Save Changes", SaveSelectedManifest, 230f, 58f);
 			_statusText = UI.CreateText("StatusText", saveRow, string.Empty, 21, FontStyles.Normal, TextAlignmentOptions.Right);
 			_statusText.raycastTarget = false;
 			LayoutElement statusLayout = _statusText.gameObject.AddComponent<LayoutElement>();
@@ -529,7 +529,7 @@ namespace Sekai.CustomMusicScoreManager
 				}
 			}
 			UpdateSelection(selected ?? (_items.Count > 0 ? _items[0] : null));
-			SetStatus("読み込み完了 " + _items.Count.ToString(CultureInfo.InvariantCulture) + " 個の譜面。");
+			SetStatus("Loading Complete " + _items.Count.ToString(CultureInfo.InvariantCulture) + " score.");
 		}
 
 		private void UpdateSelection(CustomMusicScoreManagerItem item)
@@ -557,7 +557,7 @@ namespace Sekai.CustomMusicScoreManager
 
 			if (!hasSelection)
 			{
-				_detailTitle.text = "请选择谱面";
+				_detailTitle.text = "Please select a score.";
 				_detailMeta.text = string.Empty;
 				_detailStatus.text = string.Empty;
 				SetBestResultText(null);
@@ -570,7 +570,7 @@ namespace Sekai.CustomMusicScoreManager
 			_detailTitle.text = manifest.scoreTitle;
 			_detailMeta.text = string.Format(
 				CultureInfo.InvariantCulture,
-				"曲名：{0}\nID：{1}\nパス：{2}\n更新：{3:yyyy-MM-dd HH:mm}",
+				"Title：{0}\nID：{1}\nPath：{2}\nLast update：{3:yyyy-MM-dd HH:mm}",
 				manifest.title,
 				manifest.id,
 				item.Entry.RootDirectory,
@@ -602,7 +602,7 @@ namespace Sekai.CustomMusicScoreManager
 
 			if (record == null)
 			{
-				_bestResultLeftText.text = _selected == null ? string.Empty : "プレイ履歴はありません";
+				_bestResultLeftText.text = _selected == null ? string.Empty : "No results found.";
 				_bestResultRightText.text = string.Empty;
 				return;
 			}
@@ -633,7 +633,7 @@ namespace Sekai.CustomMusicScoreManager
 				File.Exists(entry.AudioPath),
 				File.Exists(entry.JacketPath));
 			RefreshList();
-			SetStatus("楽譜が作成されました。");
+			SetStatus("Score created successfully.");
 		}
 
 		private void OpenEditor()
@@ -646,7 +646,7 @@ namespace Sekai.CustomMusicScoreManager
 			CustomMusicScoreEntry entry = CustomMusicScoreStorage.LoadEntry(_selected.Entry.RootDirectory);
 			if (entry == null)
 			{
-				SetStatus("譜面を読み込めません。");
+				SetStatus("Unable to load the score.");
 				RefreshList();
 				return;
 			}
@@ -693,46 +693,46 @@ namespace Sekai.CustomMusicScoreManager
 			entry ??= CustomMusicScoreStorage.LoadEntry(_selected.Entry.RootDirectory);
 			if (entry == null)
 			{
-				SetStatus("譜面を読み込めません。");
+				SetStatus("Unable to load the score.");
 				RefreshList();
 				return;
 			}
 
 			if (!File.Exists(entry.ScorePath))
 			{
-				SetStatus("譜面ファイルが見つかりません。");
+				SetStatus("Score file not found.");
 				return;
 			}
 			if (!File.Exists(entry.AudioPath))
 			{
-				SetStatus("音声ファイルが見つかりません。");
+				SetStatus("Audio file not found.");
 				return;
 			}
 
 			MusicScoreMakerData scoreData = entry.LoadScore();
 			if (scoreData == null)
 			{
-				SetStatus("譜面ファイルを読み込めません。");
+				SetStatus("Unable to read the score file.");
 				return;
 			}
 			if (!HasPlayableNotes(scoreData))
 			{
-				SetStatus("再生できる音符がありません。");
+				SetStatus("No playable notes found.");
 				return;
 			}
 
-			SetStatus("音声を読み込んでいます...");
+			SetStatus("Loading audio...");
 			bool audioReady = await entry.RegisterAudioAsync(this.GetCancellationTokenOnDestroy());
 			if (!audioReady)
 			{
-				SetStatus("オーディオファイルを読み込めません。");
+				SetStatus("Unable to load the audiio file.");
 				return;
 			}
 
 			FreeLiveBootData bootData = CreateDirectPlayBootData(entry, scoreData, isAuto, isAPAuto);
 			if (bootData == null)
 			{
-				SetStatus("ゲームの起動データを作成できませんでした。");
+				SetStatus("Failed to create game launch data.");
 				return;
 			}
 
@@ -740,7 +740,7 @@ namespace Sekai.CustomMusicScoreManager
 			Sekai.Core.EntryPoint.PlayMode = Sekai.Core.PlayMode.SoloLive;
 			LiveTransitioner.SafeForceFinish(null);
 			ScreenManager.Instance?.PushUIScreen(MenuScreenType.LiveLoading, false);
-			SetStatus(isAuto ? "自動プレイを開始しています..." : "ゲームを開始しています...");
+			SetStatus(isAuto ? "Starting AUTO mode..." : "Starting game...");
 		}
 
 		private static bool HasPlayableNotes(MusicScoreMakerData data)
@@ -879,7 +879,7 @@ namespace Sekai.CustomMusicScoreManager
 			CustomMusicScoreEntry entry = CustomMusicScoreManagerService.DuplicateEntry(_selected.Entry);
 			_selected = entry == null ? null : new CustomMusicScoreManagerItem(entry, DateTime.Now, true, File.Exists(entry.ScorePath), File.Exists(entry.AudioPath), File.Exists(entry.JacketPath));
 			RefreshList();
-			SetStatus("楽譜をコピーしました。");
+			SetStatus("Score duplicated successfully.");
 		}
 
 		private void DeleteSelected()
@@ -903,7 +903,7 @@ namespace Sekai.CustomMusicScoreManager
 				true);
 			if (dialog != null)
 			{
-				dialog.SetMessageBodyText("譜面「" + title + "」を削除しますか？\nこの操作は元に戻せません。");
+				dialog.SetMessageBodyText("Do you want to delete (" + title + ")?\nThis action can't be undone.");
 				return;
 			}
 
@@ -924,7 +924,7 @@ namespace Sekai.CustomMusicScoreManager
 				_selected = null;
 			}
 			RefreshList();
-			SetStatus(title + " を削除しました。");
+			SetStatus(title + "Was deleted.");
 		}
 
 		private void ExportSelected()
@@ -936,19 +936,19 @@ namespace Sekai.CustomMusicScoreManager
 
 #if UNITY_EDITOR || UNITY_STANDALONE
 			string defaultName = _selected.Entry.Manifest.scoreTitle + "_" + _selected.Entry.Manifest.id;
-			string destination = SaveStandaloneFile("自作の楽譜から導き出す", CustomMusicScoreStorage.RootDirectory, defaultName, "zip");
+			string destination = SaveStandaloneFile("Export custom score.", CustomMusicScoreStorage.RootDirectory, defaultName, "zip");
 			if (string.IsNullOrEmpty(destination))
 			{
 				return;
 			}
 
 			string path = CustomMusicScoreManagerService.ExportZip(_selected.Entry, destination);
-			SetStatus(string.IsNullOrEmpty(path) ? "エクスポートに失敗しました。" : "エクスポートしました：" + path);
+			SetStatus(string.IsNullOrEmpty(path) ? "Export failed" : "Exported：" + path);
 #elif UNITY_ANDROID || UNITY_IOS
 			ExportSelectedNative();
 #else
 			string path = CustomMusicScoreManagerService.ExportZip(_selected.Entry);
-			SetStatus(string.IsNullOrEmpty(path) ? "エクスポートに失敗しました。" : "エクスポートしました：" + path);
+			SetStatus(string.IsNullOrEmpty(path) ? "Export failed" : "Exported：" + path);
 #endif
 		}
 
@@ -957,16 +957,16 @@ namespace Sekai.CustomMusicScoreManager
 #if UNITY_EDITOR || UNITY_STANDALONE
 			CustomMusicScoreEntry entry = null;
 			string path = PickStandaloneFile(
-				"自作譜面ZIPをインポート",
+				"Import custom score ZIP.",
 				string.Empty,
-				new ExtensionFilter("自作譜面ZIP", "zip"));
+				new ExtensionFilter("Custom score ZIP", "zip"));
 			if (!string.IsNullOrEmpty(path))
 			{
 				entry = CustomMusicScoreManagerService.ImportZip(path);
 			}
 			else
 			{
-				string folder = PickStandaloneFolder("自作の楽譜フォルダをインポートする", string.Empty);
+				string folder = PickStandaloneFolder("Import custom score folder.", string.Empty);
 				if (!string.IsNullOrEmpty(folder))
 				{
 					entry = CustomMusicScoreManagerService.ImportFolder(folder);
@@ -975,13 +975,13 @@ namespace Sekai.CustomMusicScoreManager
 			ApplyImportedEntry(entry);
 #elif UNITY_ANDROID || UNITY_IOS
 			PickNativeFile(
-				"自作譜面ZIPをインポート",
-				"インポートがキャンセルされたか、失敗しました。",
+				"Import custom score ZIP.",
+				"Import cancelled or failed.",
 				path => ApplyImportedEntry(CustomMusicScoreManagerService.ImportZip(path)),
 				"zip");
 			return;
 #else
-			SetStatus("現在のプラットフォームでは実行時インポートに対応していません。譜面を手動でコピーしてください。");
+			SetStatus("Runtime import is not supported on this platfrom. Please copy the score manually.");
 			return;
 #endif
         }
@@ -992,11 +992,11 @@ namespace Sekai.CustomMusicScoreManager
 			{
 				_selected = new CustomMusicScoreManagerItem(entry, DateTime.Now, true, File.Exists(entry.ScorePath), File.Exists(entry.AudioPath), File.Exists(entry.JacketPath));
 				RefreshList();
-				SetStatus("楽譜がインポートされました。");
+				SetStatus("Score imported succesfully.");
 			}
 			else
 			{
-				SetStatus("インポートがキャンセルされたか、失敗しました。");
+				SetStatus("Import cancelled of failed.");
 			}
 		}
 
@@ -1009,26 +1009,26 @@ namespace Sekai.CustomMusicScoreManager
 
 #if UNITY_EDITOR || UNITY_STANDALONE
 			string path = PickStandaloneFile(
-				"音声ファイルをインポート",
+				"Import audio file.",
 				string.Empty,
-				new ExtensionFilter("音声ファイル", "ogg", "mp3", "wav"));
+				new ExtensionFilter("Audio file", "ogg", "mp3", "wav"));
 			if (string.IsNullOrEmpty(path))
 			{
-				SetStatus("音声のインポートをキャンセルしました。");
+				SetStatus("Audio import cancelled.");
 				return;
 			}
 
-			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceAudioFile, "音声をインポートしました");
+			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceAudioFile, "Audio imported succesfully.");
 #elif UNITY_ANDROID || UNITY_IOS
 			PickNativeFile(
-				"音声ファイルをインポート",
-				"音声のインポートをキャンセルしました。",
-				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceAudioFile, "音声をインポートしました"),
+				"Import audio file.",
+				"Audio import cancelled.",
+				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceAudioFile, "Audio imported successfully"),
 				"ogg",
 				"mp3",
 				"wav");
 #else
-			SetStatus("現在のプラットフォームでは音声ファイルのインポートに対応していません。手動でコピーしてください。");
+			SetStatus("Audio file imoprt is not supported on this platfrom. Please copy the file manually.");
 #endif
 		}
 
@@ -1041,26 +1041,26 @@ namespace Sekai.CustomMusicScoreManager
 
 #if UNITY_EDITOR || UNITY_STANDALONE
 			string path = PickStandaloneFile(
-				"ジャケットファイルをインポート",
+				"Import Jacket file",
 				string.Empty,
-				new ExtensionFilter("画像ファイル", "png", "jpg", "jpeg"));
+				new ExtensionFilter("Image file", "png", "jpg", "jpeg"));
 			if (string.IsNullOrEmpty(path))
 			{
-				SetStatus("ジャケットのインポートをキャンセルしました。");
+				SetStatus("Jacket import cancelled.");
 				return;
 			}
 
-			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceJacketFile, "ジャケットをインポートしました");
+			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceJacketFile, "Jacket imported successfully.");
 #elif UNITY_ANDROID || UNITY_IOS
 			PickNativeFile(
-				"ジャケットファイルをインポート",
-				"ジャケットのインポートをキャンセルしました。",
-				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceJacketFile, "ジャケットをインポートしました"),
+				"Import Jacket file.",
+				"Jacket import cancelled.",
+				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceJacketFile, "Jacket imported succesfully."),
 				"png",
 				"jpg",
 				"jpeg");
 #else
-			SetStatus("現在のプラットフォームではジャケットファイルのインポートに対応していません。手動でコピーしてください。");
+			SetStatus("Jacket file import is not supported on this platfrom. Please copy the file manually.");
 #endif
 		}
 
@@ -1073,26 +1073,26 @@ namespace Sekai.CustomMusicScoreManager
 
 #if UNITY_EDITOR || UNITY_STANDALONE
 			string path = PickStandaloneFile(
-				"譜面ファイルをインポート",
+				"Import Score file.",
 				string.Empty,
-				new ExtensionFilter("譜面ファイル", "json", "txt", "sus"));
+				new ExtensionFilter("Score file", "json", "txt", "sus"));
 			if (string.IsNullOrEmpty(path))
 			{
-				SetStatus("譜面のインポートをキャンセルしました。");
+				SetStatus("Score import cancelled.");
 				return;
 			}
 
-			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceScoreFile, "譜面をインポートしました");
+			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceScoreFile, "Score imported successfully.");
 #elif UNITY_ANDROID || UNITY_IOS
 			PickNativeFile(
-				"譜面ファイルをインポート",
-				"譜面のインポートをキャンセルしました。",
-				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceScoreFile, "譜面をインポートしました"),
+				"Import Score file.",
+				"Score import cancelled.",
+				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceScoreFile, "Score imported successfully."),
 				"json",
 				"txt",
 				"sus");
 #else
-			SetStatus("現在のプラットフォームでは譜面ファイルのインポートに対応していません。手動でコピーしてください。");
+			SetStatus("Score file import is not supported on this platfrom. Please copy the file manually.");
 #endif
 		}
 
@@ -1105,24 +1105,24 @@ namespace Sekai.CustomMusicScoreManager
 
 #if UNITY_EDITOR || UNITY_STANDALONE
 			string path = PickStandaloneFile(
-				"2DMV動画をインポート",
+				"Import 2DMV Video",
 				string.Empty,
-				new ExtensionFilter("MP4動画", "mp4"));
+				new ExtensionFilter("MP4 Video", "mp4"));
 			if (string.IsNullOrEmpty(path))
 			{
-				SetStatus("2DMVのインポートをキャンセルしました。");
+				SetStatus("2DMV import cancelled.");
 				return;
 			}
 
-			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceVideoFile, "2DMVをインポートしました");
+			ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceVideoFile, "2DMV imported successfully.");
 #elif UNITY_ANDROID || UNITY_IOS
 			PickNativeFile(
-				"2DMV動画をインポート",
-				"2DMVのインポートをキャンセルしました。",
-				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceVideoFile, "2DMVをインポートしました"),
+				"Import 2DMV Video",
+				"2DMV import cancelled.",
+				path => ReplaceSelectedFile(path, CustomMusicScoreManagerService.ReplaceVideoFile, "2DMV imported successfully."),
 				"mp4");
 #else
-			SetStatus("現在のプラットフォームでは2DMV動画のインポートに対応していません。手動でコピーしてください。");
+			SetStatus("2DMV video import is not supported on this platfrom. Please copy the file manually.");
 #endif
 		}
 
@@ -1150,24 +1150,24 @@ namespace Sekai.CustomMusicScoreManager
 		{
 			if (NativeFilePicker.IsFilePickerBusy())
 			{
-				SetStatus("ファイル選択画面がすでに開いています。");
+				SetStatus("The file picker is already open.");
 				return;
 			}
 
 			string path = CustomMusicScoreManagerService.ExportZip(_selected.Entry);
 			if (string.IsNullOrEmpty(path))
 			{
-				SetStatus("エクスポートに失敗しました。");
+				SetStatus("Export failed.");
 				return;
 			}
 
 			if (!NativeFilePicker.CanExportFiles())
 			{
-				SetStatus("現在のプラットフォームではファイルのエクスポートに対応していません。エクスポート先：" + path);
+				SetStatus("File export is not supported on this platfrom. Export location：" + path);
 				return;
 			}
 
-			SetStatus("エクスポート先を選択してください...");
+			SetStatus("Please select an export destination...");
 			NativeFilePicker.ExportFile(path, success =>
 			{
 				if (this == null)
@@ -1175,7 +1175,7 @@ namespace Sekai.CustomMusicScoreManager
 					return;
 				}
 
-				SetStatus(success ? "エクスポートしました：" + path : "エクスポートがキャンセルされたか、失敗しました。");
+				SetStatus(success ? "Exported：" + path : "Export cancelled of failed.");
 			});
 		}
 
@@ -1183,7 +1183,7 @@ namespace Sekai.CustomMusicScoreManager
 		{
 			if (NativeFilePicker.IsFilePickerBusy())
 			{
-				SetStatus("ファイル選択画面がすでに開いています。");
+				SetStatus("The file picker is already open.");
 				return;
 			}
 
@@ -1273,7 +1273,7 @@ namespace Sekai.CustomMusicScoreManager
 				CustomMusicScoreEntry entry = replaceFile(_selected.Entry, sourcePath);
 				if (entry == null)
 				{
-					SetStatus("インポートに失敗しました。");
+					SetStatus("Import failed.");
 					return;
 				}
 
@@ -1296,7 +1296,7 @@ namespace Sekai.CustomMusicScoreManager
 		private void SaveSelectedManifest()
 		{
 			CustomMusicScoreEntry savedEntry = SaveSelectedManifestFromForm(refreshList: true);
-			SetStatus(savedEntry != null ? "設定を保存しました。" : "設定の保存に失敗しました。");
+			SetStatus(savedEntry != null ? "Settings saved successfully" : "Failed to save settings.");
 		}
 
 		private CustomMusicScoreEntry SaveSelectedManifestFromForm(bool refreshList)
@@ -1507,7 +1507,7 @@ namespace Sekai.CustomMusicScoreManager
 			vertical.childControlWidth = true;
 			vertical.childControlHeight = false;
 
-			TextMeshProUGUI labelText = UI.CreateText("Label", root.transform, "難易度", 23, FontStyles.Bold, TextAlignmentOptions.Left);
+			TextMeshProUGUI labelText = UI.CreateText("Label", root.transform, "Difficulty", 23, FontStyles.Bold, TextAlignmentOptions.Left);
 			labelText.rectTransform.sizeDelta = new Vector2(0f, 30f);
 
 			GameObject fieldObject = new GameObject("Field", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -1532,7 +1532,7 @@ namespace Sekai.CustomMusicScoreManager
 			_difficultyLabel.raycastTarget = false;
 			SetStretchOffsets(_difficultyLabel.rectTransform, 18f, 0f, 124f, 0f);
 
-			TextMeshProUGUI hint = UI.CreateText("Hint", _difficultyFieldRect, "切り替え", 19, FontStyles.Bold, TextAlignmentOptions.Center);
+			TextMeshProUGUI hint = UI.CreateText("Hint", _difficultyFieldRect, "Change", 19, FontStyles.Bold, TextAlignmentOptions.Center);
 			hint.raycastTarget = false;
 			UI.SetAnchor(hint.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(1f, 0.5f), new Vector2(-14f, 0f), new Vector2(104f, 0f));
 			SetDifficultyDropdownValue("master");
@@ -1605,7 +1605,7 @@ namespace Sekai.CustomMusicScoreManager
 				actionButton.colors = colors;
 				actionButton.onClick.AddListener(onClick);
 
-				TextMeshProUGUI actionLabel = UI.CreateText("Label", actionRect, "インポート", 20, FontStyles.Bold, TextAlignmentOptions.Center);
+				TextMeshProUGUI actionLabel = UI.CreateText("Label", actionRect, "Select", 20, FontStyles.Bold, TextAlignmentOptions.Center);
 				actionLabel.enableWordWrapping = false;
 				actionLabel.overflowMode = TextOverflowModes.Ellipsis;
 				Stretch(actionLabel.rectTransform);
