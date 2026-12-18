@@ -59,9 +59,9 @@ namespace Sekai.CustomMusicScoreManager
 
       Difficulty.text = manifest.musicDifficultyType.ToUpper();
       Difficulty.color = ColorUtility.GetDifficultyColor(manifest.musicDifficultyType);
-      Level.text = $"Lv.{manifest.playLevel}";
+            Level.text = $"Lv.{manifest.playLevel}{manifest.levelSuffix ?? string.Empty}";
 
-      Status.text = item.StatusText;
+            Status.text = item.StatusText;
 
       UI.ResizeTextWidth(Difficulty);
       UI.ResizeTextWidth(Level);

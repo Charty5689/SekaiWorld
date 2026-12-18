@@ -1321,11 +1321,15 @@ namespace Sekai.CustomMusicScoreManager
 			manifest.jacketFileName = Path.GetFileName(_jacketInput.text);
 			manifest.scoreFileName = Path.GetFileName(_scoreInput.text);
 			manifest.videoFileName = Path.GetFileName(_videoInput.text);
-			if (int.TryParse(_levelInput.text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int level))
-			{
-				manifest.playLevel = level;
-			}
-			if (int.TryParse(_durationInput.text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int duration))
+            string levelText = _levelInput.text.Trim();
+            bool hasPlus = levelText.EndsWith("+");
+            string levelDigits = hasPlus ? levelText.Substring(0, levelText.Length - 1).Trim() : levelText;
+            if (int.TryParse(levelDigits, NumberStyles.Integer, CultureInfo.InvariantCulture, out int level))
+            {
+                manifest.playLevel = level;
+                manifest.levelSuffix = hasPlus ? "+" : string.Empty;
+            }
+            if (int.TryParse(_durationInput.text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int duration))
 			{
 				manifest.secForMusicScoreMaker = duration;
 			}
@@ -1364,8 +1368,8 @@ namespace Sekai.CustomMusicScoreManager
 			_collaborationLabelInput.SetTextWithoutNotify(manifest.collaborationLabel);
 			_descriptionInput.SetTextWithoutNotify(manifest.description);
 			SetDifficultyDropdownValue(manifest.musicDifficultyType);
-			_levelInput.SetTextWithoutNotify(manifest.playLevel.ToString(CultureInfo.InvariantCulture));
-			_durationInput.SetTextWithoutNotify(manifest.secForMusicScoreMaker.ToString(CultureInfo.InvariantCulture));
+            _levelInput.SetTextWithoutNotify(manifest.playLevel.ToString(CultureInfo.InvariantCulture) + (manifest.levelSuffix ?? string.Empty));
+            _durationInput.SetTextWithoutNotify(manifest.secForMusicScoreMaker.ToString(CultureInfo.InvariantCulture));
 			_fillerInput.SetTextWithoutNotify(manifest.fillerSec.ToString(CultureInfo.InvariantCulture));
 			_audioInput.SetTextWithoutNotify(manifest.audioFileName);
 			_jacketInput.SetTextWithoutNotify(manifest.jacketFileName);

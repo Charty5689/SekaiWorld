@@ -44,7 +44,9 @@ namespace Sekai.MusicScoreMaker.Common
 
 		public int playLevel;
 
-		[JsonIgnore]
+        public string levelSuffix = "";
+
+        [JsonIgnore]
 		public bool HasScoreFileName => !string.IsNullOrEmpty(scoreFileName);
 
 		[JsonIgnore]
@@ -99,6 +101,7 @@ namespace Sekai.MusicScoreMaker.Common
 			{
 				playLevel = 0;
 			}
-		}
+            levelSuffix ??= string.Empty;
+        }
 	}
 }
