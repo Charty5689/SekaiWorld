@@ -31,3 +31,7 @@ If you import a .SUS score file:
 - A lot of bugs in Editor
 
 All of the previously mentioned bugs get fixed if you open the score in Editor, then exit Editor.
+
+From Charty: 
+- Theres a visual bug where if you change a normal hold note to a critical one, the end of the hold will display as a non critical note.
+- If you want to have a complied app of a diferent OS, you are free to complie it on your own.
