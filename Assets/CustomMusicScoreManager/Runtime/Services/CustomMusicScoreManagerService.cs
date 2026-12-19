@@ -107,7 +107,7 @@ namespace Sekai.CustomMusicScoreManager
 
 			CustomMusicScoreManifest manifest = CloneManifest(source.Manifest);
 			manifest.id = CustomMusicScoreStorage.GenerateShortId();
-			manifest.scoreTitle = string.IsNullOrWhiteSpace(manifest.scoreTitle) ? "コピー" : manifest.scoreTitle + " コピー";
+			manifest.scoreTitle = string.IsNullOrWhiteSpace(manifest.scoreTitle) ? "Copy" : manifest.scoreTitle + " Copy";
 			manifest.Normalize();
 
 			string destination = GetUniqueDirectory(Path.Combine(CustomMusicScoreStorage.RootDirectory, CustomMusicScoreStorage.CreateFolderName(manifest)));
@@ -127,7 +127,7 @@ namespace Sekai.CustomMusicScoreManager
 			string target = Path.GetFullPath(entry.RootDirectory);
 			if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
 			{
-				throw new InvalidOperationException("CustomMusicScores 外部のフォルダの削除は許可されていません。");
+				throw new InvalidOperationException("Is not allowed to delete folders out of CustomMusicScores.");
 			}
 
 			Directory.Delete(target, true);
@@ -257,7 +257,7 @@ namespace Sekai.CustomMusicScoreManager
 			string extension = Path.GetExtension(sourcePath);
 			if (string.IsNullOrEmpty(extension) || !ScoreExtensions.Contains(extension))
 			{
-				throw new InvalidOperationException("対応していない譜面ファイル拡張子です：" + extension);
+				throw new InvalidOperationException("The extension of the score is not compatible：" + extension);
 			}
 
 			Directory.CreateDirectory(entry.RootDirectory);
@@ -407,7 +407,7 @@ namespace Sekai.CustomMusicScoreManager
 			string extension = ResolveSupportedExtension(sourcePath, allowedExtensions);
 			if (string.IsNullOrEmpty(extension) || !allowedExtensions.Contains(extension))
 			{
-				throw new InvalidOperationException("対応していないファイル拡張子です：" + extension);
+				throw new InvalidOperationException("The extension of the file is not compatible:" + extension);
 			}
 
 			Directory.CreateDirectory(entry.RootDirectory);
@@ -455,7 +455,7 @@ namespace Sekai.CustomMusicScoreManager
 			if (!sourceTexture.LoadImage(sourceBytes))
 			{
 				UnityEngine.Object.Destroy(sourceTexture);
-				throw new InvalidOperationException("対応していないジャケット画像データです。");
+				throw new InvalidOperationException("The data of this Jacket is not compatible.");
 			}
 
 			RenderTexture previous = RenderTexture.active;

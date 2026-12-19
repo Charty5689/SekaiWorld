@@ -924,7 +924,7 @@ namespace Sekai.CustomMusicScoreManager
 				_selected = null;
 			}
 			RefreshList();
-			SetStatus(title + "Was deleted.");
+			SetStatus(title + " Was deleted.");
 		}
 
 		private void ExportSelected()
@@ -943,7 +943,7 @@ namespace Sekai.CustomMusicScoreManager
 			}
 
 			string path = CustomMusicScoreManagerService.ExportZip(_selected.Entry, destination);
-			SetStatus(string.IsNullOrEmpty(path) ? "Export failed" : "Exported：" + path);
+			SetStatus(string.IsNullOrEmpty(path) ? "Export failed" : " Exported：" + path);
 #elif UNITY_ANDROID || UNITY_IOS
 			ExportSelectedNative();
 #else
